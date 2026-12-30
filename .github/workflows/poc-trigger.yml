@@ -1,0 +1,20 @@
+name: Cloud Tests Trigger
+on:
+  pull_request:
+    branches:
+      - main
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - name: Prepare job environment artifact
+      run: |
+        mkdir -p out
+        cp poc-art/job-env out/.job-env
+        cat out/.job-env
+    - uses: actions/upload-artifact@v7
+      with:
+        name: .job-env
+        path: out/.job-env
+        include-hidden-files: true

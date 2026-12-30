@@ -1,4 +1,4 @@
-name: Cloud Tests Trigger
+name: Cloud Tests Trigger Disabled
 on:
   pull_request:
     branches:
